@@ -1,0 +1,13 @@
+# Example experiment config. Copy it, rename `name`, and edit.
+# Required: [experiment] name (letters/digits/-/_) and seed (non-negative int).
+# Everything else is free-form in Phase 0; later phases will add sections
+# ([model], [data], [optim], [train], [eval]) as they are actually needed.
+
+[experiment]
+name = "example"
+seed = 1234
+description = "Phase 0 smoke config. Does not train anything."
+tags = ["phase0", "smoke"]
+
+[notes]
+purpose = "Exercises tiles.config / tiles.run in tests and scripts/new_run.py."

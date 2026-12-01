@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tiles"
+version = "0.0.1"
+description = "Tiles: a compact, mobile-efficient language model built by merging and fine-tuning an Apache-2.0 base."
+readme = "README.md"
+requires-python = ">=3.11"
+# The reproducibility core (config/seeding/run/manifest) is stdlib-only.
+# ML dependencies were approved in Phase 1 (2026-12-02); full pinned set in requirements.lock.
+# torch comes from the PyTorch CUDA index:
+#   pip install torch==2.14.1+cu130 --index-url https://download.pytorch.org/whl/cu130 --extra-index-url https://pypi.org/simple
+dependencies = []
+
+[project.optional-dependencies]
+ml = [
+    "torch==2.14.1",
+    "transformers==5.25.0",
+    "safetensors==0.8.0",
+    "numpy==2.4.6",
+    "huggingface_hub==2.5.0",
+    "pyarrow==26.0.1",
+]
+
+# Not installed yet. Tests run with the stdlib `unittest` runner; pytest also works
+# if it is later approved and installed into venv/.
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

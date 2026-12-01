@@ -1,0 +1,62 @@
+# --- Python environment (project-local only; nothing is installed globally) ---
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Project-local caches (pip, Hugging Face, torch). Redirected here so nothing lands on C: ---
+.cache/
+
+# --- Large artifacts: never committed. Keep the folders via .gitkeep. ---
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+# data/manifests/ IS committed: manifests are small and are the provenance record.
+
+checkpoints/*
+!checkpoints/.gitkeep
+
+logs/*
+!logs/.gitkeep
+
+# Run directories hold metrics, logs and copies of configs. Small summaries worth
+# keeping are copied into docs/experiments/ instead.
+experiments/*
+!experiments/.gitkeep
+
+# Model / tensor formats, wherever they appear
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+*.onnx
+*.npy
+*.npz
+*.arrow
+*.parquet
+
+# --- Secrets ---
+.env
+.env.*
+*.key
+credentials*.json
+.claude/settings.local.json
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Downloaded model weights and their licence copies (manifests in data/manifests are committed)
+models/

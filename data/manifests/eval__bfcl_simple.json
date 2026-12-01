@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "name": "eval__bfcl_simple",
+  "version": "61fc0608cfd831fcfbbaa676ebdfef0ed963eeda",
+  "source_url": "https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard/tree/61fc0608cfd831fcfbbaa676ebdfef0ed963eeda",
+  "license": "Apache-2.0",
+  "license_verified": true,
+  "retrieved_utc": "2026-12-01T22:59:19+00:00",
+  "notes": "Evaluation only, never training. Licence read from the dataset card on 2026-12-02.",
+  "total_bytes": 356565,
+  "files": [
+    {
+      "path": "BFCL_v3_simple.json",
+      "bytes": 280474,
+      "sha256": "fbc37b2ad252bf9af985582e0e07b456173fe627d957491472ea9cef5fb83158"
+    },
+    {
+      "path": "possible_answer/BFCL_v3_simple.json",
+      "bytes": 60809,
+      "sha256": "2911a2bc00df82c4f999ffa64fedb0164cb88e96212ffa5972087eb91fd496ee"
+    },
+    {
+      "path": "README.md",
+      "bytes": 15282,
+      "sha256": "22234ad32a0bb921809278d01ed65e932b4e611690dfa17d1e0eb6ba74ab4e27"
+    }
+  ]
+}

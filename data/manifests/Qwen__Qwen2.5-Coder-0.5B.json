@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "name": "Qwen__Qwen2.5-Coder-0.5B",
+  "version": "8123ea2e9354afb7ffcc6c8641d1b2f5ecf18301",
+  "source_url": "https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B/tree/8123ea2e9354afb7ffcc6c8641d1b2f5ecf18301",
+  "license": "Apache-2.0",
+  "license_verified": true,
+  "retrieved_utc": "2026-12-01T22:45:39+00:00",
+  "notes": "LICENSE file read 2026-12-02: unmodified Apache License 2.0 text (11343 bytes, sha256 832dd9e0...), identical across all four Qwen2.5-0.5B repos; model card declares license: apache-2.0 with no added restrictions; no NOTICE file in repo.",
+  "total_bytes": 999601563,
+  "files": [
+    {
+      "path": "config.json",
+      "bytes": 659,
+      "sha256": "e6bf24d1cf58278dcb4ded7e885b71cb1c56299b34c8046b1b64395d17b1891f"
+    },
+    {
+      "path": "generation_config.json",
+      "bytes": 139,
+      "sha256": "215d4506cf90f3590fe821bee47dc92e99caa06f2c1b36076693b5209980009c"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11343,
+      "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+    },
+    {
+      "path": "merges.txt",
+      "bytes": 1671839,
+      "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+    },
+    {
+      "path": "model.safetensors",
+      "bytes": 988097824,
+      "sha256": "aff8914ec707fcaf9e2d4dc97197cded50b1c63e1d3a7a82e56f54d83ea47f80"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4053,
+      "sha256": "576b562811f28f4b9cea78ee63e95dc1a5d7dc6a58f80e62032417c4cde2ee6f"
+    },
+    {
+      "path": "tokenizer.json",
+      "bytes": 7031645,
+      "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+    },
+    {
+      "path": "tokenizer_config.json",
+      "bytes": 7228,
+      "sha256": "283ec39d07ebfd1904aa2dee3c7d73524ed96c489fdb3915629900d3ab3ac319"
+    },
+    {
+      "path": "vocab.json",
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "name": "eval__gsm8k",
+  "version": "740312add88f781978c0658806c59bc2815b9866",
+  "source_url": "https://huggingface.co/datasets/openai/gsm8k/tree/740312add88f781978c0658806c59bc2815b9866",
+  "license": "MIT",
+  "license_verified": true,
+  "retrieved_utc": "2026-12-01T22:59:15+00:00",
+  "notes": "Evaluation only, never training. Licence read from the dataset card on 2026-12-02.",
+  "total_bytes": 427023,
+  "files": [
+    {
+      "path": "main/test-00000-of-00001.parquet",
+      "bytes": 419088,
+      "sha256": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7935,
+      "sha256": "a17e882503578c9e324560630e31017617714ee025c87cf4fea6fd916895f3c1"
+    }
+  ]
+}
