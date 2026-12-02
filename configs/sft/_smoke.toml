@@ -1,0 +1,17 @@
+﻿# Smoke test: a few steps to check memory and throughput. Not a real experiment.
+[experiment]
+name = "smoke_sft"
+seed = 1
+
+[data]
+gsm8k = 64
+tools = 64
+max_len = 1024
+
+[train]
+init = "models/Qwen__Qwen2.5-0.5B-Instruct"
+lr = 1e-3
+epochs = 1
+batch_size = 16
+warmup_frac = 0.1
+log_every = 2

@@ -1,0 +1,18 @@
+# Phase 3: full-parameter SFT of Qwen2.5-0.5B-Instruct on Hermes/Glaive single tool calls only.
+[experiment]
+name = "sft_tools"
+seed = 1
+
+[data]
+gsm8k = 0
+tools = -1
+max_len = 1024
+
+[train]
+init = "models/Qwen__Qwen2.5-0.5B-Instruct"
+lr = 1e-3
+epochs = 1
+batch_size = 16
+warmup_frac = 0.03
+log_every = 20
+clip = 1.0

@@ -1,0 +1,18 @@
+# Phase 3: full-parameter SFT of Qwen2.5-0.5B-Instruct on GSM8K train only (-1 = all).
+[experiment]
+name = "sft_math"
+seed = 1
+
+[data]
+gsm8k = -1
+tools = 0
+max_len = 1024
+
+[train]
+init = "models/Qwen__Qwen2.5-0.5B-Instruct"
+lr = 1e-3
+epochs = 1
+batch_size = 16
+warmup_frac = 0.03
+log_every = 20
+clip = 1.0

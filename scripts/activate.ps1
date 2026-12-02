@@ -28,3 +28,4 @@ foreach ($d in @($env:PIP_CACHE_DIR, $env:HF_HOME, $env:TORCH_HOME, $env:TRITON_
 
 . (Join-Path $root "venv\Scripts\Activate.ps1")
 Write-Host "Tiles venv active. Caches and temp files -> $cache"
+$env:PYTORCH_CUDA_ALLOC_CONF = "expandable_segments:True"   # less fragmentation on an 8 GB card

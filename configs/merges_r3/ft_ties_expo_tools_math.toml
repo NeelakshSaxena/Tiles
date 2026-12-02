@@ -1,0 +1,12 @@
+# Phase 2 round 3: fine-tune-then-merge. Task vectors relative to Instruct: (Instruct-base) extrapolation, sft_tools, sft_math.
+[experiment]
+name = "ft_ties_expo_tools_math"
+seed = 0
+
+[merge]
+method = "ties"
+models = ["models/merges/expo_i_s12", "models/sft/sft_tools", "models/sft/sft_math"]
+base = "models/Qwen__Qwen2.5-0.5B-Instruct"
+density = 0.5
+scale = 1.0
+side_files_from = "models/Qwen__Qwen2.5-0.5B-Instruct"

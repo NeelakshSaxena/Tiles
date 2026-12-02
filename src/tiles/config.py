@@ -42,8 +42,8 @@ def validate_config(config: dict[str, Any]) -> None:
 def load_config(path: str | Path) -> dict[str, Any]:
     path = Path(path)
     try:
-        with path.open("rb") as f:
-            config = tomllib.load(f)
+        # utf-8-sig: Windows PowerShell 5.1 writes a BOM with -Encoding utf8, which tomllib rejects
+        config = tomllib.loads(path.read_text(encoding="utf-8-sig"))
     except tomllib.TOMLDecodeError as e:
         raise ConfigError(f"{path}: invalid TOML: {e}") from e
     validate_config(config)

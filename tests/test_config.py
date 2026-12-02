@@ -48,6 +48,11 @@ class ConfigTests(unittest.TestCase):
             with self.subTest(body=body), self.assertRaises(ConfigError):
                 load_config(self.write(f"[experiment]\n{body}\n"))
 
+    def test_accepts_utf8_bom(self):
+        p = self.dir / "bom.toml"
+        p.write_bytes(b"\xef\xbb\xbf" + b'[experiment]\nname = "x"\nseed = 1\n')
+        self.assertEqual(load_config(p)["experiment"]["seed"], 1)
+
     def test_rejects_invalid_toml(self):
         with self.assertRaises(ConfigError):
             load_config(self.write("[experiment\nname="))

@@ -237,3 +237,48 @@ The venv's original pip 22.3 hit `MemoryError` while downloading the ~2 GB torch
 buffers it in RAM to cache it), which made Windows grow `C:\pagefile.sys`. Fix: upgrade pip inside
 venv (26.3) and install torch with `--no-cache-dir`. Torch 2.14.1+cu130 is used: the driver supports
 CUDA 13.3. Exact versions in `requirements.lock`.
+
+## D-019 Merging result: Coder variants cannot be merged with Instruct
+2026-12-02 · **Accepted** (evidence) · Phase 2
+
+Evidence (dev split, `docs/experiments/2026-12-02_merge-round1.md`): all 10 round-1 merges of
+Instruct with Coder (linear, SLERP, task arithmetic at 0.7/1.0, TIES d=0.5/0.7, DARE, 3-way TIES)
+collapsed (GSM8K 0–31%, BFCL 0–60% vs 49% / 71% for the best ingredients). `scripts/task_vector_stats.py`
+shows why: relative weight distance from the base is 4.2% for Instruct but **46%** for Coder and 56% for
+Coder-Instruct (task-vector cosine 0.13). Qwen2.5-Coder was continued-pretrained on trillions of
+tokens, so it is no longer "a fine-tune of the base" in the sense merging needs.
+Decision: merge only models within a few percent of a shared parent. The productive route is
+**fine-tune then merge**: make our own specialised fine-tunes from one parent (Instruct), then merge
+those. A merge sanity check (Instruct ⊕ Instruct) reproduces Instruct exactly (BFCL dev 41%).
+
+## D-020 Phase 3 fine-tuning data
+2026-12-02 · **Accepted** · Phase 3
+
+- GSM8K **train** (MIT, human-written solutions; eval uses the disjoint test split). Calculator
+  annotations `<<…>>` stripped; answers end "The answer is N." to match the eval prompt.
+- NousResearch/hermes-function-calling-v1 (Apache-2.0), files `func-calling-singleturn.json` and
+  `glaive-function-calling-5k.json`: first user turn whose reply is exactly one tool call, converted
+  to the eval's call format `[f(a=1)]` with the tool schemas in the system prompt (3,764 examples).
+  Any example whose question equals a BFCL test question is dropped (none found by exact match).
+- Provenance risk: Hermes/Glaive data is synthetic and the generating models are not named on the
+  card. Fine for research; re-check before any public release (CONSTRAINTS L5).
+- Not used: Salesforce xlam-60k (gated, needs accepting terms), MetaMathQA (GPT-3.5 outputs),
+  smol-smoltalk (Llama-3.1-405B outputs, licence attribution obligations).
+- Format alignment caveat: training targets use the same output format the eval prompt requests,
+  so part of any BFCL gain may be format compliance rather than new capability.
+
+## D-021 Local full fine-tuning recipe for ~0.5B on 8 GB (Windows)
+2026-12-02 · **Accepted** · Phase 3
+
+fp32 master weights for all transformer blocks (358M params), **tied embedding/LM head frozen** in
+bf16 (136M params: it is 28% of the model and the main memory cost), bf16 autocast, gradient
+checkpointing, `torch.optim.Adafactor` (factored second moment, no first moment; lr is a relative
+step: 1e-3 ≈ AdamW 2e-5 at this weight scale), gradient clipping 1.0, token-weighted loss over
+assistant tokens only, chunked cross-entropy (512 tokens at a time under checkpointing).
+Measured: peak 4.0 GiB, ~1,900 tokens/s. Windows detail: GPU allocations count against the commit
+limit and C: has little pagefile room, so the model is loaded in bf16 and only trainable weights are
+upcast, and optimizer state is freed before saving.
+Alternatives: AdamW fp32 (≈7 GB, does not fit beside other apps), bitsandbytes 8-bit AdamW (extra
+install; keep for the RunPod stage), LoRA (ruled out as primary).
+This is "full-parameter" for all transformer blocks; the frozen embedding is a deliberate,
+documented exception.

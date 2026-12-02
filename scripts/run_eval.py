@@ -32,13 +32,15 @@ def main() -> None:
     p.add_argument("--chat", action="store_true")
     p.add_argument("--tasks", nargs="+", default=list(TASKS))
     p.add_argument("--batch-size", type=int, default=16)
+    p.add_argument("--quant", choices=["q8_0", "q4_0"], help="simulated weight-only quantisation (tiles.quant)")
     args = p.parse_args()
 
     model_name = Path(args.model).name
-    cfg = (f'[experiment]\nname = "eval_{model_name.replace(".", "-")}_{args.split}"\nseed = 0\n'
+    tag = f"_{args.quant}" if args.quant else ""
+    cfg = (f'[experiment]\nname = "eval_{model_name.replace(".", "-")}{tag}_{args.split}"\nseed = 0\n'
            f'[eval]\nharness = "{HARNESS_VERSION}"\nmodel = "{Path(args.model).as_posix()}"\n'
            f'split = "{args.split}"\nchat = {str(args.chat).lower()}\ntasks = {json.dumps(args.tasks)}\n'
-           f'batch_size = {args.batch_size}\n')
+           f'batch_size = {args.batch_size}\nquant = "{args.quant or ""}"\n')
     with tempfile.TemporaryDirectory() as tmp:
         cfg_path = Path(tmp) / "eval.toml"
         cfg_path.write_text(cfg, encoding="utf-8")
@@ -48,10 +50,15 @@ def main() -> None:
 
     tok = AutoTokenizer.from_pretrained(args.model)
     model = AutoModelForCausalLM.from_pretrained(args.model, dtype=torch.bfloat16).to("cuda").eval()
+    quant_stats = None
+    if args.quant:
+        from tiles.quant import quantize_model_
+        quant_stats = quantize_model_(model, args.quant)
+        logger.info("simulated quantisation: %s", quant_stats)
     logger.info("model %s loaded; split=%s chat=%s", args.model, args.split, args.chat)
 
     results = {"model": args.model, "split": args.split, "chat": args.chat,
-               "harness": HARNESS_VERSION, "run_id": meta["run_id"], "tasks": {}}
+               "harness": HARNESS_VERSION, "run_id": meta["run_id"], "quant": quant_stats, "tasks": {}}
     for i, task in enumerate(args.tasks):
         examples = TASKS[task](args.split)
         out = run_task(task, model, tok, examples, use_chat=args.chat, batch_size=args.batch_size)
