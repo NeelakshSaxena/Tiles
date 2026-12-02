@@ -63,3 +63,6 @@ models/
 
 # Source archives for uploading to a pod
 *.zip
+
+# Staged model release folder (weights go to Hugging Face, not GitHub)
+release/

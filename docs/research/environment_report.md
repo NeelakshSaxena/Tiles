@@ -44,7 +44,7 @@ which disk was not mapped: **UNKNOWN** whether G: is on the NVMe (it matters for
 
 | Item | Finding |
 |---|---|
-| System Python | 3.11.0 (`C:\Users\neela\AppData\Local\Programs\Python\Python311`). Untouched |
+| System Python | 3.11.0 (`C:\Users\<user>\AppData\Local\Programs\Python\Python311`). Untouched |
 | Project venv | `G:\Projects\Tiles\venv`, Python 3.11.0, created with `python -m venv` (no downloads). Contains only pip 22.3 and setuptools 65.5 |
 | ML libraries in venv | **None.** torch, numpy, transformers, tokenizers, sentencepiece, datasets, accelerate, bitsandbytes, safetensors, flash-attn, triton, huggingface-hub, llama-cpp-python, onnxruntime: all not installed |
 | ML libraries globally | Also none of the above. pytest 9.1.1 and pydantic 2.13.4 exist globally but are not used (rule: nothing global) |

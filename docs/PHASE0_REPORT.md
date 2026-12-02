@@ -114,7 +114,7 @@ Failures met and fixed along the way:
    `commit: UNKNOWN` until the first commit. Needs the owner's go-ahead to commit (and a remote, if
    wanted).
 2. The offline editable-install attempt let pip write a small temp folder under
-   `C:\Users\neela\AppData\Local\Temp` (pip deletes it). Since then `activate.ps1` redirects TMP/TEMP
+   `C:\Users\<user>\AppData\Local\Temp` (pip deletes it). Since then `activate.ps1` redirects TMP/TEMP
    into the project; always activate before using pip.
 3. Local GPU throughput, thermals and native-Windows vs WSL2 performance are UNKNOWN until Phase 1.
 4. Free-compute availability (Kaggle TPU, TPU Research Cloud) is unverified.
