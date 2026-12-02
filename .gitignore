@@ -60,3 +60,6 @@ desktop.ini
 
 # Downloaded model weights and their licence copies (manifests in data/manifests are committed)
 models/
+
+# Source archives for uploading to a pod
+*.zip
