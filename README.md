@@ -34,8 +34,7 @@ model's licence and attribution.
 
 ## Current status
 
-**Phase 0 complete; awaiting approval for Phase 1.** No model, no datasets, no ML libraries yet.
-See `docs/PHASE0_REPORT.md`.
+**Phases 0–1 complete; Phases 2–4 partly done at ~0.5B** (`docs/PHASE2-4_REPORT.md`). Best model so far: base + 1.2·(Instruct − base): BFCL 65.3% vs 45.7%, GSM8K 37.7% vs 43.7% (test). Local fine-tuning paused (Windows pagefile on a full C:).
 
 | Area | State |
 |---|---|

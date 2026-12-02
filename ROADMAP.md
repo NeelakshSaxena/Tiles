@@ -22,14 +22,14 @@ Environment, research survey, docs, scaffold, reproducibility conventions, feasi
 - Measure GPU throughput and memory for inference and a short fine-tuning step.
 - Exit: one command reproduces baseline scores for all variants.
 
-## Phase 2: Model merging (local, near-free)
+## Phase 2: Model merging (local, near-free) ✅ partial: see docs/PHASE2-4_REPORT.md
 - Implement merge methods with tests (D-014): weighted average, SLERP, task arithmetic, TIES, DARE,
   streaming tensor-by-tensor.
 - Merge the same-base variants; sweep weights/densities; evaluate each on the harness.
 - Exit: a merge that beats every ingredient on the pre-registered tasks without regressing the
   held-out set, or a documented negative result.
 
-## Phase 3: Full-parameter fine-tuning at ~0.5B (local)
+## Phase 3: Full-parameter fine-tuning at ~0.5B (local) ⏸ blocked locally by pagefile on C: (report)
 - ⚠ Licence-checked datasets for tool use (verified-execution style), reasoning (verified
   answers), conversation.
 - Full-parameter SFT (8-bit AdamW, activation checkpointing, bf16) of the base and/or best merge;
@@ -37,7 +37,7 @@ Environment, research survey, docs, scaffold, reproducibility conventions, feasi
 - Re-merge fine-tuned variants if it helps ("fine-tune then merge").
 - Exit: measured gains over Phase 2 on target tasks, with full provenance.
 
-## Phase 4: Quantisation and deployment at ~0.5B
+## Phase 4: Quantisation and deployment at ~0.5B ✱ simulated Q8_0/Q4_0 measured; GGUF export pending
 - 8-bit / 4-bit; measure quality loss per task; GGUF (llama.cpp) and ExecuTorch export; verify on
   the 8 GB laptop and, if available, a phone.
 - Exit: a usable small model end to end. This is the "proof it works" checkpoint.

@@ -1,0 +1,19 @@
+# Phase 3 round 2: math from the model's OWN verified solutions (rejection sampling) + tool calls,
+# lower learning rate (round 1 lost 22-48 GSM8K points to forgetting at lr 1e-3).
+[experiment]
+name = "sft_v2_selfmath_tools"
+seed = 2
+
+[data]
+math_selfgen = "data/processed/sft/gsm8k_selfgen__Qwen__Qwen2.5-0.5B-Instruct/data.jsonl"
+tools = -1
+max_len = 1024
+
+[train]
+init = "models/Qwen__Qwen2.5-0.5B-Instruct"
+lr = 3e-4
+epochs = 1
+batch_size = 16
+warmup_frac = 0.03
+log_every = 20
+clip = 1.0

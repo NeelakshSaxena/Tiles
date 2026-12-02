@@ -28,6 +28,19 @@ from tiles.seeding import set_seed
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def verified_solution(row: dict, user: str, output: str) -> dict | None:
+    """Keep a generation only if its extracted final answer equals the reference. The text is
+    normalised to end with exactly one 'The answer is N.' line (the eval's requested format):
+    anything after an existing 'The answer is' is cut, otherwise the line is appended. A
+    generation cut off by the token limit has no final answer and is dropped by the check."""
+    ref = gsm8k_reference(row["answer"])
+    if gsm8k_extract(output) != ref:
+        return None
+    pos = output.rfind("The answer is")
+    body = output[:pos] if pos >= 0 else output
+    return {"question": row["question"], "user": user, "solution": f"{body.rstrip()}\nThe answer is {ref}."}
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--model", required=True)
@@ -48,15 +61,14 @@ def main() -> None:
                for u in users]
     start = time.perf_counter()
     outs = generate(model, tok, prompts, args.max_new_tokens, args.batch_size)   # greedy
-    kept = []
-    for r, u, o in zip(rows, users, outs):
-        ref = gsm8k_reference(r["answer"])
-        if gsm8k_extract(o) == ref and "The answer is" in o:
-            sol = o[: o.rfind("The answer is")].rstrip() + f"\nThe answer is {ref}."   # cut anything after
-            kept.append({"question": r["question"], "user": u, "solution": sol})
     name = f"gsm8k_selfgen__{Path(args.model).name}"
     out_dir = ROOT / "data" / "processed" / "sft" / name
     out_dir.mkdir(parents=True, exist_ok=True)
+    # keep every raw generation so the filter can be changed without regenerating (45 min)
+    with (out_dir / "raw_generations.jsonl").open("w", encoding="utf-8") as f:
+        for r, o in zip(rows, outs):
+            f.write(json.dumps({"question": r["question"], "reference": gsm8k_reference(r["answer"]), "output": o}) + "\n")
+    kept = [k for k in (verified_solution(r, u, o) for r, u, o in zip(rows, users, outs)) if k]
     with (out_dir / "data.jsonl").open("w", encoding="utf-8") as f:
         for k in kept:
             f.write(json.dumps(k) + "\n")

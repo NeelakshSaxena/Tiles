@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "name": "gsm8k_selfgen__Qwen__Qwen2.5-0.5B-Instruct",
+  "version": "1",
+  "source_url": "data/manifests/sft__gsm8k_train.json",
+  "license": "MIT",
+  "license_verified": true,
+  "retrieved_utc": "2026-12-02T09:28:41+00:00",
+  "notes": "Derived: greedy solutions by models/Qwen__Qwen2.5-0.5B-Instruct to GSM8K train problems, kept only if the final answer matches the reference (4077/7473). Script scripts/self_distill_math.py. Generator is Apache-2.0 (Qwen2.5 lineage).",
+  "total_bytes": 15623549,
+  "files": [
+    {
+      "path": "data.jsonl",
+      "bytes": 6160836,
+      "sha256": "a2a9a3bc0de01587c94560fdb48abf99e1a3ba43e0d24c81496968eff880bd1a"
+    },
+    {
+      "path": "raw_generations.jsonl",
+      "bytes": 9462713,
+      "sha256": "210ff56292c37b3cd3f439040bf7f738fe1eaae107a58784fef6719daf54a0f6"
+    }
+  ]
+}

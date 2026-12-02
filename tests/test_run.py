@@ -40,7 +40,13 @@ class RunTests(unittest.TestCase):
         self.assertNotEqual(a, b)
 
     def test_git_unavailable_dir_reports_unknown(self):
-        _, meta = create_run(EXAMPLE, experiments_dir=self.dir, repo_dir=self.dir)
+        import os
+        from unittest import mock
+
+        # TEMP is redirected inside the project (activate.ps1), so stop git from finding the
+        # project repository by walking up from the temp dir.
+        with mock.patch.dict(os.environ, {"GIT_CEILING_DIRECTORIES": str(self.dir.parent)}):
+            _, meta = create_run(EXAMPLE, experiments_dir=self.dir, repo_dir=self.dir)
         self.assertEqual(meta["git"]["commit"], "UNKNOWN")
 
     def test_logging_writes_run_log(self):
