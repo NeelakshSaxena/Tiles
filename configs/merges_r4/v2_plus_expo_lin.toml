@@ -1,0 +1,10 @@
+# Phase 2 round 4: merges around fine-tune v2 (own verified math + tool calls).
+[experiment]
+name = "v2_plus_expo_lin"
+seed = 0
+
+[merge]
+method = "linear"
+models = ["models/sft/sft_v2_selfmath_tools", "models/merges/expo_i_s12"]
+weights = [0.5, 0.5]
+side_files_from = "models/Qwen__Qwen2.5-0.5B-Instruct"

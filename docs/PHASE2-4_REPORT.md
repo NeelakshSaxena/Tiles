@@ -1,5 +1,10 @@
 # Phases 2–4 report (~0.5B): merging, fine-tuning, quantisation
 
+> **Update (same day, after C: was cleaned):** fine-tune v2 ran locally and is the new best model:
+> test GSM8K **46.0** / BFCL **79.0** / ARC **33.7** vs Instruct 43.7 / 45.7 / 32.0, 8-bit lossless.
+> Details: `docs/experiments/2026-12-02_sft-v2-and-interpolation.md`. The sections below are the
+> state before that run.
+
 Date: 2026-12-02 · Harness v0 · all numbers from `experiments/*/results.json` (run ids in the
 experiment notes). Test split = 300 questions per task, run once per reported candidate.
 Standard error at n=300 is about ±2.6–2.9 points.

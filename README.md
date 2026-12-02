@@ -34,7 +34,7 @@ model's licence and attribution.
 
 ## Current status
 
-**Phases 0–1 complete; Phases 2–4 partly done at ~0.5B** (`docs/PHASE2-4_REPORT.md`). Best model so far: base + 1.2·(Instruct − base): BFCL 65.3% vs 45.7%, GSM8K 37.7% vs 43.7% (test). Local fine-tuning paused (Windows pagefile on a full C:).
+**Phases 0–1 complete; Phases 2–4 done at ~0.5B** (`docs/PHASE2-4_REPORT.md`). Best model: **Tiles-0.5B v2** (full fine-tune of Qwen2.5-0.5B-Instruct on its own verified math solutions + tool calls): test GSM8K 46.0 / BFCL 79.0 / ARC 33.7 vs Instruct 43.7 / 45.7 / 32.0; 8-bit lossless.
 
 | Area | State |
 |---|---|
