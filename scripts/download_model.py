@@ -27,11 +27,12 @@ def main() -> None:
     p.add_argument("--license", required=True)
     p.add_argument("--license-verified", action="store_true")
     p.add_argument("--notes", default="")
+    p.add_argument("--include", nargs="*", help="glob patterns to download (default: everything, incl. onnx variants)")
     args = p.parse_args()
 
     name = args.repo.replace("/", "__")
     out = ROOT / "models" / name
-    snapshot_download(args.repo, revision=args.revision, local_dir=out)
+    snapshot_download(args.repo, revision=args.revision, local_dir=out, allow_patterns=args.include)
     manifest = build_manifest(
         name,
         out,
