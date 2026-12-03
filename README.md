@@ -1,4 +1,4 @@
-# Tiles
+﻿# Tiles
 
 A small language model project on a student budget: take an openly licensed pretrained model and
 make it better at specific skills using **cheap weight-space methods and full fine-tuning on one
@@ -23,25 +23,43 @@ Held-out test split, 300 questions per task, same prompts for every model, our o
 | Qwen2.5-1.5B-Instruct | 1.54B | 69.7 | 88.3 | 44.3 |
 
 Honest reading:
-- vs its starting point: **+33 points on tool calling**, math unchanged within noise (±2.9).
-- vs the 3.5× larger SmolLM2-1.7B: better at tool calling, tied on math, worse on ARC.
+- vs its starting point: **+33 points on tool calling**, math unchanged within noise (Â±2.9).
+- vs the 3.5Ã— larger SmolLM2-1.7B: better at tool calling, tied on math, worse on ARC.
 - vs Qwen2.5-1.5B-Instruct: **worse on all three.** A 0.5B model does not catch a 1.5B model.
 - Tool-calling scores favour Tiles partly because it was trained on the benchmark's output format.
 - These are not official leaderboard numbers; compare rows within this table only.
+
+### Standard public benchmarks (lm-evaluation-harness, our settings: see [docs/BENCHMARKS.md](docs/BENCHMARKS.md))
+
+| Benchmark | Tiles-0.5B v2 | Qwen2.5-0.5B-Instruct (start) | SmolLM2-360M | SmolLM2-1.7B | Qwen2.5-1.5B |
+|---|---|---|---|---|---|
+| MMLU (0-shot) | 46.2 | 45.8 | 23.8 | 48.4 | 60.2 |
+| ARC-Challenge (acc_norm) | 34.6 | 33.4 | 34.0 | 43.7 | 46.8 |
+| HellaSwag (acc_norm) | 52.3 | 52.4 | 56.7 | 71.7 | 68.1 |
+| WinoGrande | 55.9 | 56.3 | 57.4 | 68.7 | 63.1 |
+| TruthfulQA MC2 | 42.4 | 41.8 | 36.0 | 39.7 | 46.6 |
+| GSM8K 5-shot chat, flexible | 34.3 | 33.5 | 8.6 | 46.8 | 56.4 |
+| IFEval prompt-strict | 27.4 | 25.9 | 32.3 | 48.4 | 40.7 |
+
+On general benchmarks Tiles is **statistically the same as its starting model** (all differences within
+noise): the fine-tune added tool-calling skill without hurting general ability. It does not beat the
+1.5B-1.7B models. 0-shot settings differ from the Open LLM Leaderboard, so do not compare with
+leaderboard numbers. ARC-Easy, GSM8K strict, IFEval instruction-level and the plain-format GSM8K are in
+[docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
 ## What worked, and what did not
 
 1. **Merging different fine-tunes failed for the Coder variant.** All 10 merges of
    Qwen2.5-0.5B-Instruct with Qwen2.5-Coder-0.5B collapsed: Coder's weights are 46% (relative L2)
    away from the shared base, versus 4% for Instruct, so they sit in different basins.
-2. **Extrapolating Instruct 1.2× away from the base** (free, no training) gave +20 points on tool
+2. **Extrapolating Instruct 1.2Ã— away from the base** (free, no training) gave +20 points on tool
    calling but lost 6 on math.
-3. **Training on human GSM8K solutions made math worse** (49 → 27 on dev): the model's own
+3. **Training on human GSM8K solutions made math worse** (49 â†’ 27 on dev): the model's own
    step-by-step reasoning is better than the terse human solutions.
 4. **What worked: training on the model's own verified solutions.** The model solved GSM8K training
    problems, we kept only the correct ones (4,077 of 7,473), mixed them with 3,764 function-calling
    examples (Hermes/Glaive, Apache-2.0), and trained all transformer weights at a low learning rate.
-5. **8-bit quantisation is free; plain 4-bit is not** (15–20 points lost at this size).
+5. **8-bit quantisation is free; plain 4-bit is not** (15â€“20 points lost at this size).
 
 Full write-ups: [docs/PHASE2-4_REPORT.md](docs/PHASE2-4_REPORT.md),
 [docs/experiments/](docs/experiments/), decisions in [DECISIONS.md](DECISIONS.md).
@@ -80,13 +98,13 @@ python scripts\sft.py configs\sft\sft_v2_selfmath_tools.toml
 
 ## Licences
 
-Code: see the repository licence file if present (not yet chosen; ask the owner). The model is
-Apache-2.0 like its base; keep the Qwen attribution. Every dataset and model used has its licence
+Code and model: Apache-2.0 (LICENSE, NOTICE). The model derives from Qwen2.5-0.5B-Instruct; keep the Qwen attribution. Every dataset and model used has its licence
 recorded in `data/manifests/`. The function-calling data is synthetic with undocumented generators,
 so check it before any commercial use.
 
 ## Status
 
-Phases 0–4 (foundation, evaluation harness, merging, fine-tuning, quantisation) done at ~0.5B. Next:
+Phases 0â€“4 (foundation, evaluation harness, merging, fine-tuning, quantisation) done at ~0.5B. Next:
 more solutions per math problem, a second epoch, then the same recipe on Qwen2.5-1.5B using rented
 GPU time ([docs/runpod/RUNPOD_SETUP.md](docs/runpod/RUNPOD_SETUP.md)). Plan: [ROADMAP.md](ROADMAP.md).
+
